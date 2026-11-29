@@ -1,0 +1,60 @@
+{
+  "retrieved": "2026-11-29",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "population-by-asylum.csv",
+      "url": "https://api.unhcr.org/population/v1/population/?download=true&yearFrom=1951&yearTo=2027&coa_all=true",
+      "zipBytes": 137126,
+      "zipSha256": "5215391b211511353a6e428d743a5a03b822ec9d8636fdcd9a5bd489678f9a3e",
+      "bytes": 394622,
+      "sha256": "9cd22a45d88814e3dc42416bfaf48141579df25b681c2e7cb41c55b5e21b5873",
+      "rows": 7980
+    },
+    {
+      "name": "population-by-origin.csv",
+      "url": "https://api.unhcr.org/population/v1/population/?download=true&yearFrom=1951&yearTo=2027&coo_all=true",
+      "zipBytes": 129358,
+      "zipSha256": "480b79417c56ce624d9edeaaf11ebe264199cb44c69fe6f18278b0aefb483112",
+      "bytes": 376458,
+      "sha256": "a0eb7684e605f1d773145c55a10452efc44d9f61bec5ddf7777098c44d8f26e1",
+      "rows": 7824
+    },
+    {
+      "name": "population-by-asylum-origin.csv",
+      "url": "https://api.unhcr.org/population/v1/population/?download=true&yearFrom=1951&yearTo=2027&coa_all=true&coo_all=true",
+      "zipBytes": 1133488,
+      "zipSha256": "66ab96cab885c76cb0170482a9d085c435d9720227203cca29c25e661a8e98ed",
+      "bytes": 8081676,
+      "sha256": "787f24e04b9d23e4dff7be4e5f4f2f4d128bfc99ee848ca504d1cc7f9ebe956c",
+      "rows": 145098
+    },
+    {
+      "name": "unrwa.csv",
+      "url": "https://api.unhcr.org/population/v1/unrwa/?download=true&yearFrom=1951&yearTo=2027&coa_all=true&coo_all=true",
+      "zipBytes": 56493,
+      "zipSha256": "eefffd4754f9021ae1b301c7c4afece5cf849ac57d6050c512518d816be4a86b",
+      "bytes": 13978,
+      "sha256": "d5dc9076ae66b44e8177c92cac839169ee43478f0cfd61feab663f68b0bce8d0",
+      "rows": 302
+    },
+    {
+      "name": "footnotes.csv",
+      "url": "https://api.unhcr.org/population/v1/population/?download=true&yearFrom=1951&yearTo=2027&coa_all=true",
+      "bytes": 258456,
+      "sha256": "9d6353a2f59d5fa04aebddda53a5904355849c958c82279b61d7e2ab6c1bf1a4"
+    },
+    {
+      "name": "licence/refugees-DESCRIPTION.txt",
+      "url": "https://cran.r-project.org/web/packages/refugees/DESCRIPTION",
+      "bytes": 2448,
+      "sha256": "fcb2d895cf40533e38a35ed53853d49d984ea39aea21677cad2566d9eba48ca4"
+    },
+    {
+      "name": "licence/refugees-README.md",
+      "url": "https://raw.githubusercontent.com/PopulationStatistics/refugees/main/README.md",
+      "bytes": 6255,
+      "sha256": "66adc3b64eb5493d5cbb70534b042eedf0867cb1202cb57bd5a774d291d92ebb"
+    }
+  ]
+}

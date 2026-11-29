@@ -1,0 +1,39 @@
+# Fetches UNHCR's population statistics from the Refugee Statistics API and rebuilds data/*.csv.
+# UNHCR publishes end-year figures in June and mid-year figures in the autumn (around
+# October-November), so this runs every Monday and commits only when the data changed.
+# The refresh cadence declared in datapackage.json is annual (at least one data change a
+# year; in practice two). If the build cannot tell whether the latest year is mid-year or
+# end-year it stops and the job fails, rather than mislabel the data.
+name: update
+on:
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch UNHCR files
+        run: node scripts/fetch.mjs
+      - name: Build CSVs
+        run: node scripts/build.mjs
+      - name: Commit if the data changed
+        run: |
+          if git diff --quiet -- data/; then
+            echo "UNHCR data unchanged; nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ archive/
+          git commit -m "Update refugee statistics from UNHCR ($(date -u +%Y-%m-%d))"
+          git push
