@@ -1,4 +1,4 @@
-How many refugees, asylum-seekers and other people UNHCR counts, country by country, every year from 1951 to mid-2026. The figures are UNHCR's own, from its Refugee Data Finder: refugees under UNHCR's mandate, asylum-seekers, other people in need of international protection, internally displaced people (IDPs) of concern to UNHCR, stateless persons, others of concern, returned refugees, returned IDPs and host community members, each in its own column, plus Palestine refugees under the mandate of UNRWA, the UN agency for Palestine refugees. At the end of 2025 UNHCR counted 28.46 million refugees under its mandate, 9.00 million asylum-seekers and 7.18 million other people in need of international protection; UNRWA counted 5.96 million Palestine refugees.
+About 50 million people were refugees or seeking asylum abroad at the end of 2025, three times as many as in 2012. UNHCR's counts of refugees, asylum-seekers, internally displaced and stateless people by country of asylum and origin, every year since 1951, with UNRWA's count of Palestine refugees.
 
 ## What stands out
 

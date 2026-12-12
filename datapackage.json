@@ -1,7 +1,7 @@
 {
   "name": "refugees-by-country",
-  "title": "Refugees and Other People in UNHCR's Population Statistics, by Country of Asylum and Origin, 1951-2026",
-  "description": "UNHCR's population statistics by year, 1951 to mid-2026: refugees under UNHCR's mandate, asylum-seekers, other people in need of international protection, internally displaced people (IDPs) of concern to UNHCR, stateless persons, others of concern, returned refugees, returned IDPs and host community members, each as its own column, plus Palestine refugees under UNRWA's mandate (compiled by UNRWA and published in UNHCR's database). Three tables: by country of asylum, by country of origin, and by country of asylum and origin (refugees, asylum-seekers and other people in need of international protection). The nominal reporting periods are end-year for 1951-2025 and mid-year for 2026, as marked in the period column. Stocks generally refer to 31 December or 30 June; returns are flows over the reporting period. Individual source figures can have earlier reference dates. Updated every six months from UNHCR's Refugee Statistics API. Source: UNHCR Refugee Data Finder (CC BY 4.0); UNRWA for Palestine refugees under UNRWA's mandate.",
+  "title": "Refugees by Country (UNHCR)",
+  "description": "About 50 million people were refugees or seeking asylum abroad at the end of 2025, three times as many as in 2012. UNHCR's counts of refugees, asylum-seekers, internally displaced and stateless people by country of asylum and origin, every year since 1951, with UNRWA's count of Palestine refugees.",
   "status": "monitored",
   "licenses": [
     {
@@ -107,32 +107,125 @@
   "views": [
     {
       "name": "world-trend",
-      "title": "Refugees (UNHCR and UNRWA), asylum-seekers and other people in need of international protection worldwide, 1951–mid-2026 (millions; 1951–2025 end-year)",
-      "resources": ["by-asylum"],
+      "title": "Three times as many people are refugees or seeking asylum as in 2012",
+      "resources": [
+        "by-asylum"
+      ],
       "specType": "vega-lite",
       "spec": {
         "width": "container",
         "height": 340,
         "transform": [
-          { "fold": ["refugees", "unrwa_refugees", "asylum_seekers", "other_in_need_of_protection"], "as": ["k", "v"] },
-          { "filter": "isValid(datum.v) && datum.v !== ''" },
-          { "aggregate": [{ "op": "sum", "field": "v", "as": "v" }], "groupby": ["year", "period", "k"] },
-          { "calculate": "datum.v / 1e6", "as": "millions" },
-          { "calculate": "{'refugees': 'Refugees (UNHCR mandate)', 'unrwa_refugees': 'Palestine refugees (UNRWA mandate)', 'asylum_seekers': 'Asylum-seekers', 'other_in_need_of_protection': 'Other people in need of international protection'}[datum.k]", "as": "group" }
+          {
+            "fold": [
+              "refugees",
+              "unrwa_refugees",
+              "asylum_seekers",
+              "other_in_need_of_protection"
+            ],
+            "as": [
+              "k",
+              "v"
+            ]
+          },
+          {
+            "filter": "isValid(datum.v) && datum.v !== ''"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "v",
+                "as": "v"
+              }
+            ],
+            "groupby": [
+              "year",
+              "period",
+              "k"
+            ]
+          },
+          {
+            "calculate": "datum.v / 1e6",
+            "as": "millions"
+          },
+          {
+            "calculate": "{'refugees': 'Refugees (UNHCR)', 'unrwa_refugees': 'Palestine refugees (UNRWA)', 'asylum_seekers': 'Asylum-seekers', 'other_in_need_of_protection': 'Other in need of protection'}[datum.k]",
+            "as": "group"
+          },
+          {
+            "calculate": "indexof([\"Refugees (UNHCR)\", \"Palestine refugees (UNRWA)\", \"Asylum-seekers\", \"Other in need of protection\"], datum.group)",
+            "as": "order"
+          }
         ],
-        "mark": { "type": "line", "strokeWidth": 1.75 },
+        "mark": {
+          "type": "area"
+        },
         "encoding": {
-          "x": { "field": "year", "type": "quantitative", "axis": { "title": null, "format": "d" } },
-          "y": { "field": "millions", "type": "quantitative", "axis": { "title": "Millions of people" } },
-          "color": { "field": "group", "type": "nominal", "title": null, "sort": ["Refugees (UNHCR mandate)", "Palestine refugees (UNRWA mandate)", "Asylum-seekers", "Other people in need of international protection"] },
+          "x": {
+            "field": "year",
+            "type": "quantitative",
+            "axis": {
+              "title": null,
+              "format": "d"
+            },
+            "scale": {
+              "domain": [
+                1951,
+                2026
+              ],
+              "nice": false
+            }
+          },
+          "y": {
+            "field": "millions",
+            "type": "quantitative",
+            "stack": "zero",
+            "axis": {
+              "title": "Millions of people"
+            }
+          },
+          "color": {
+            "field": "group",
+            "type": "nominal",
+            "title": null,
+            "sort": [
+              "Refugees (UNHCR)",
+              "Palestine refugees (UNRWA)",
+              "Asylum-seekers",
+              "Other in need of protection"
+            ],
+            "legend": {
+              "orient": "top-left",
+              "direction": "vertical"
+            }
+          },
           "tooltip": [
-            { "field": "year", "type": "quantitative", "format": "d" },
-            { "field": "period", "type": "nominal" },
-            { "field": "group", "type": "nominal" },
-            { "field": "millions", "type": "quantitative", "format": ".2f" }
-          ]
+            {
+              "field": "year",
+              "type": "quantitative",
+              "format": "d",
+              "title": "Year"
+            },
+            {
+              "field": "group",
+              "type": "nominal",
+              "title": "Group"
+            },
+            {
+              "field": "millions",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "Millions"
+            }
+          ],
+          "order": {
+            "field": "order",
+            "type": "quantitative"
+          }
         }
-      }
+      },
+      "description": "People who have fled their country, millions, end of each year (mid-year for 2026), stacked by category. Asylum-seekers are counted from 1993 and other people in need of protection from 2018."
     }
   ]
 }
