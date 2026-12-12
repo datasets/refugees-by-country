@@ -1,4 +1,4 @@
-About 50 million people were refugees or seeking asylum abroad at the end of 2025, three times as many as in 2012. UNHCR's counts of refugees, asylum-seekers, internally displaced and stateless people by country of asylum and origin, every year since 1951, with UNRWA's count of Palestine refugees.
+About 50 million people had fled their country and needed protection abroad at the end of 2025, three times as many as in 2012. UNHCR's counts of refugees, asylum-seekers, internally displaced and stateless people by country of asylum and origin, every year since 1951, with UNRWA's count of Palestine refugees.
 
 ## What stands out
 
