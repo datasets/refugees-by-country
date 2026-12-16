@@ -107,7 +107,7 @@
   "views": [
     {
       "name": "world-trend",
-      "title": "Three times as many people have fled abroad and need protection as in 2012",
+      "title": "About three times as many people need international protection as in 2012",
       "resources": [
         "by-asylum"
       ],
@@ -225,7 +225,7 @@
           }
         }
       },
-      "description": "People who have fled their country, millions, end of each year (mid-year for 2026), stacked by category. Asylum-seekers are counted from 1993 and other people in need of protection from 2018."
+      "description": "Refugees, asylum-seekers and others in need of international protection, millions, end of each year (mid-year for 2026), stacked by category. Palestine refugees registered with UNRWA include descendants. Asylum-seekers are counted from 1993 and other people in need of protection from 2018."
     }
   ]
 }
